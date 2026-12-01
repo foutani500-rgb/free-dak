@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 25
+  productGUID: 8f2a1b3c4d5e6f708192a3b4c5d6e7f9
+  AndroidBundleVersionCode: 1
+  buildNumber:
+    Standalone: 1.0.0
+    Android: 1.0.0
+  AndroidBundleIdentifier: com.survivorsroyale.game
+  companyName: SurvivorsRoyale
+  productName: معركة الناجين
+  defaultScreenWidth: 1920
+  defaultScreenHeight: 1080
+  defaultScreenWidthWeb: 960
+  defaultScreenHeightWeb: 600
+  m_StereoRenderingPath: 0
+  m_ActiveColorSpace: 0
+  m_MTRendering: 1
+  m_ActiveBuildTarget: 13
+  m_BuildTargetGroup: 3
+  defaultOrientation: 3
+  targetDevice: 2
+  useOnDemandResources: 0
+  accelerometerFrequency: 60
+  m_AndroidTargetArchitectures: 3
+  m_AndroidMinSdkVersion: 24
+  m_AndroidTargetSdkVersion: 34
+  scriptBackend: 1
+  apiCompatibilityLevel: 3
+  runInBackground: 0
+  muteOtherAudioSources: 0
+  m_StripEngineCode: 1
