@@ -1,0 +1,54 @@
+# بناء APK لأندرويد عبر GitHub Actions — Android فقط
+# الأسرار المطلوبة في GitHub (Settings > Secrets and variables > Actions):
+#   UNITY_LICENSE  : محتوى ملف ترخيص Unity (Unity license file)
+#   UNITY_EMAIL    : بريد حساب Unity
+#   UNITY_PASSWORD : كلمة مرور حساب Unity
+# طريقة الحصول على UNITY_LICENSE: شغّل game-ci/unity-activate@v2 مرة واحدة
+# أو من Unity Hub: أنشئ ملف ترخيص، ثم ضع محتواه في السر.
+# لا تُرفع أي أسرار في المستودع أبداً.
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-2022.3.62f1-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-2022.3.62f1-
+
+      - name: Build with Unity Builder
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2022.3.62f1
+          targetPlatform: Android
+          buildName: SurvivorsRoyale
+          androidVersionCode: 1
+          androidAppBundle: false
+          versioning: None
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SurvivorsRoyale-Android-APK
+          path: build/Android
+          if-no-files-found: error
+          retention-days: 30
