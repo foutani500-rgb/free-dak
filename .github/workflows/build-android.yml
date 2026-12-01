@@ -1,10 +1,10 @@
 # بناء APK لأندرويد عبر GitHub Actions — Android فقط
 # الأسرار المطلوبة في GitHub (Settings > Secrets and variables > Actions):
-#   UNITY_LICENSE  : محتوى ملف ترخيص Unity (Unity license file)
-#   UNITY_EMAIL    : بريد حساب Unity
+#   UNITY_EMAIL    : بريد حساب Unity (mohamedlmnjaoui200@gmail.com)
 #   UNITY_PASSWORD : كلمة مرور حساب Unity
-# طريقة الحصول على UNITY_LICENSE: شغّل game-ci/unity-activate@v2 مرة واحدة
-# أو من Unity Hub: أنشئ ملف ترخيص، ثم ضع محتواه في السر.
+# ملاحظة: التفعيل اليدوي لرخص Personal متوقف من Unity (offline activation
+# Enterprise/Industry فقط)، لذلك يستخدم هذا السير عمل game-ci/unity-builder@v5
+# الذي يفعّل الترخيص أونلاين من البريد وكلمة المرور وحدهما، بلا ملف .ulf.
 # لا تُرفع أي أسرار في المستودع أبداً.
 name: Build Android APK
 
@@ -32,9 +32,8 @@ jobs:
             Library-Android-2022.3.62f1-
 
       - name: Build with Unity Builder
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@v5
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
