@@ -26,7 +26,14 @@ class ApiService {
       'Mozilla/5.0 (Linux; Android 13; CPH2211) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
 
-  String get _base => baseUrl.replaceAll(RegExp(r'/+$'), '');
+  String get _base {
+    var url = baseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+    // If the user pasted the host without a scheme (e.g. from the app's
+    // "Server:" footer), Uri.parse would treat it as a relative path and
+    // fail with "No host specified". Default to https:// in that case.
+    if (!url.contains('://')) url = 'https://$url';
+    return url;
+  }
 
   /// GET /health — true when the server is up and the model is loaded.
   Future<({bool reachable, bool modelLoaded, String? detail})> checkHealth() async {
