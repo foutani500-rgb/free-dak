@@ -1,139 +1,62 @@
-# Dakos Code
+# Dakos Code — Native Android App
 
-تطبيق دردشة أندرويد مثل **Claude** بالضبط في الشكل والاستخدام، لكنه يعمل
-بنموذج **MiniCPM-3-4B** (4 مليار معامل، من OpenBMB) بدل Claude.
+Native Kotlin Android client for the MiniCPM-3-4B backend running on Kaggle.
+This replaces the Flutter app.
 
-- الحزمة: `com.dakos.code`
-- الواجهة بالإنجليزية مثل Claude الأصلي، مع دعم كتابة العربية في الرسائل
-  (تظهر فقاعات الرسائل العربية من اليمين لليسار تلقائياً).
-- النموذج **نصي فقط** — لا يفهم الصور، لذلك لا يوجد رفع صور في التطبيق.
+## Why native?
 
-## بنية المشروع
+The Flutter/Dart HTTP client is blocked by Cloudflare's bot protection
+(its TLS fingerprint looks like a bot), while Chrome on the same phone
+reaches the backend fine. This app uses **OkHttp** — the standard native
+Android HTTP client — which Cloudflare does not block, plus a Chrome
+User-Agent on every request.
 
-```
-miniclaude-app/            # مجلد المشروع (الاسم الداخلي للمجلد فقط)
-├── lib/
-│   ├── main.dart                 # نقطة الدخول + ثيم Dakos Code
-│   ├── models/chat.dart          # ChatSession / ChatMessage + كشف العربية
-│   ├── services/
-│   │   ├── api_service.dart      # الاتصال بالباكند (POST /chat + بث SSE)
-│   │   └── chat_storage.dart     # حفظ المحادثات ورابط الـ API محلياً
-│   ├── widgets/
-│   │   ├── app_sidebar.dart      # الشريط الجانبي: محادثة جديدة + السجل
-│   │   ├── message_bubble.dart   # فقاعات الرسائل + عرض Markdown
-│   │   └── code_block.dart       # كتل الكود مع تلوين وزر نسخ
-│   └── screens/chat_screen.dart  # شاشة الدردشة + الإعدادات
-├── backend/
-│   ├── server.py                 # باكند FastAPI يشغّل النموذج
-│   ├── download_model.py         # تحميل ملف GGUF من Hugging Face
-│   └── requirements.txt
-├── android/                      # إعدادات أندرويد (الحزمة com.dakos.code)
-└── test/widget_test.dart         # اختبارات وحدة للنماذج
-```
+## Features
 
-## المتطلبات
+- Claude-style chat UI: warm theme (#FAF9F5), terracotta accent (#D97757)
+- Streaming replies (SSE) with Markdown rendering (Markwon)
+- Code blocks with a copy button on every message
+- Conversation history in the navigation drawer (open / rename / delete)
+- Settings dialog: backend API URL + Test connection
+- Local storage only (SharedPreferences) — no account, no cloud sync
+- System prompt: "You are Dakos Code, a helpful AI assistant powered by
+  MiniCPM-3-4B. Answer clearly and concisely. When the user asks for code,
+  provide clean, well-commented code."
 
-### الباكند (السيرفر الذي يشغّل النموذج)
-- Python 3.10 أو أحدث.
-- **رام 8 غيغا كحد أدنى** (النموذج 2.4 غيغا + ذاكرة السياق؛ 12 غيغا أو أكثر أفضل).
-- **مساحة قرص 3 غيغا** لملف النموذج.
-- معالج عادي يكفي (CPU فقط، بدون كرت شاشة)، لكن الرد يكون بطيئاً نسبياً
-  (بضع ثوانٍ لكل رد). مع كرت شاشة يكون أسرع بكثير.
-- لا حاجة لأي بطاقة بنكية أو اشتراك — النموذج مفتوح المصدر.
-
-### التطبيق (الأندرويد)
-- Flutter 3.24 أو أحدث + Android SDK.
-- هاتف أندرويد 5.0 أو أحدث. التطبيق نفسه خفيف (النموذج ليس داخل
-  التطبيق، بل على السيرفر).
-
-## 1) تشغيل الباكند
+## Build
 
 ```bash
-cd backend
-
-# 1. تحميل النموذج مرة واحدة (~2.4 غيغا، قابل للاستئناف إن انقطع)
-python download_model.py
-
-# 2. تثبيت الاعتماديات (يُفضل داخل بيئة افتراضية)
-python -m venv .venv
-.venv/bin/pip install -r requirements.txt
-
-# 3. تشغيل السيرفر على المنفذ 8000
-python server.py
+./gradlew assembleRelease
+# APK: app/build/outputs/apk/release/app-release.apk
 ```
 
-تحقق أنه يعمل:
+GitHub Actions (`.github/workflows/build-apk.yml`) builds the release APK
+on every push to `main` and uploads it as the `dakos-code-release-apk`
+artifact. Requires JDK 17 (set up by the workflow).
 
-```bash
-curl http://127.0.0.1:8000/health
-# {"status":"ok","model":"MiniCPM-3-4B","model_loaded":true,...}
-```
+## Configuration
 
-> ملاحظة: إن كان ملف النموذج موجوداً أصلاً في
-> `~/workspace/models/minicpm-3-4b/MiniCPM3-4B.Q4_K_M.gguf`
-> فالسيرفر يجده تلقائياً، ولا حاجة لإعادة تحميله.
-> ويمكن تحديد مسار آخر بالمتغير `DAKOS_CODE_MODEL`.
+- Package: `com.dakos.code` (installs over the old Flutter app)
+- minSdk 24, targetSdk 34, versionCode 2
+- Default backend URL: the current Kaggle trycloudflare URL (temporary —
+  change it in Settings whenever Kaggle gives a new one).
 
-## 2) تشغيل التطبيق
-
-```bash
-cd miniclaude-app
-flutter pub get
-flutter run
-```
-
-**رابط الـ API داخل التطبيق:**
-- الافتراضي هو `http://10.0.2.2:8000` — يعمل مع **محاكي أندرويد**
-  (10.0.2.2 تعني localhost الخاص بجهاز الكمبيوتر).
-- على **هاتف حقيقي** على نفس الواي فاي: غيّر الرابط من داخل التطبيق
-  (Settings) إلى عنوان IP المحلي لجهاز الكمبيوتر، مثلاً
-  `http://192.168.1.5:8000`.
-- زر **Test connection** في الإعدادات يتحقق من الاتصال بالسيرفر.
-
-## 3) بناء ملف APK
-
-```bash
-flutter build apk --release
-```
-
-الملف الناتج:
+## Project layout
 
 ```
-build/app/outputs/flutter-apk/app-release.apk
+app/src/main/
+  AndroidManifest.xml
+  java/com/dakos/code/
+    MainActivity.kt      # chat UI, drawer, settings, history
+    ApiService.kt        # OkHttp client: /health, /chat, streaming
+    ChatStorage.kt       # SharedPreferences persistence
+    models/Chat.kt       # ChatMessage / ChatSession + JSON
+    ui/ChatAdapter.kt    # message list + Markdown
+    ui/SessionAdapter.kt # history list
+  res/
+    layout/  activity_main, item_message, item_session, dialog_settings
+    values/  strings, colors, themes
+    values-night/  colors, themes
+    drawable/  icons + bubble backgrounds
+    mipmap-*/  launcher icon
 ```
-
-انقله للهاتف وثبّته. (نسخة release الحالية موقعة بمفتاح debug كما
-في قالب Flutter الافتراضي؛ للنشر العام أنشئ مفتاح توقيع خاص بك.)
-
-## أين أستضيف الباكند مجاناً؟
-
-النموذج يحتاج سيرفراً يعمل طوال الوقت. خيارات مجانية:
-
-| الخيار | المناسب لـ |
-|---|---|
-| جهاز الكمبيوتر الخاص بك | التجربة والتطوير — الأسهل |
-| Hugging Face Spaces (ZeroGPU) | رابط دائم مجاني، لكن بوقت محدود يومياً |
-| Google Colab | تجربة مؤقتة فقط (ينقطع بعد ساعات) |
-| سيرفر VPS رخيص | تشغيل دائم 24/7 |
-
-> **تنبيه:** Oracle Cloud المجاني يتطلب بطاقة بنكية للتحقق عند التسجيل،
-> لذلك لا يصلح حالياً إن لم تكن تملك بطاقة.
-
-## استكشاف الأخطاء
-
-| المشكلة | الحل |
-|---|---|
-| التطبيق يقول "Could not reach the server" | تأكد أن `python server.py` يعمل، وأن رابط الـ API في Settings صحيح (محاكي: 10.0.2.2، هاتف: IP المحلي) |
-| `/health` يقول `model_missing` | النموذج لم يُحمَّل بعد — شغّل `python download_model.py` وانتظر اكتمال 2.4 غيغا |
-| `/chat` يرد 503 | نفس السبب: ملف النموذج غير موجود أو غير مكتمل |
-| الرد بطيء جداً | طبيعي على CPU. قلّل `max_tokens` أو شغّل على جهاز أقوى / كرت شاشة |
-| خطأ عند `pip install llama-cpp-python` | يحتاج مترجم C++. على Ubuntu: `sudo apt install build-essential cmake` ثم أعد التثبيت |
-
-## ما تم اختباره وما لم يُختبر
-
-- **تم اختباره:** `flutter analyze` بلا أخطاء، و 4 اختبارات وحدة ناجحة،
-  واستيراد `server.py` بلا أخطاء، وتشغيل السيرفر فعلياً والتحقق من
-  `GET /health` و `GET /` و `POST /chat` (يرجع 503 برسالة واضحة لأن
-  ملف النموذج كان ما زال قيد التحميل وقت الاختبار).
-- **لم يُختبر بعد:** رد فعلي من النموذج (يحتاج اكتمال تحميل الملف 2.4 غيغا)،
-  وبناء APK على جهاز حقيقي، وتجربة التطبيق على هاتف فعلي.

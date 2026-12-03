@@ -1,0 +1,6 @@
+// Top-level build file for the Dakos Code native Android app.
+// Plugin versions are declared here and applied in app/build.gradle.
+plugins {
+    id 'com.android.application' version '8.1.0' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.20' apply false
+}
