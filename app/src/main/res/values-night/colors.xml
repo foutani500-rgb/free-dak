@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_background">#1E1B18</color>
+    <color name="drawer_background">#262220</color>
+    <color name="surface">#2C2825</color>
+    <color name="accent">#D97757</color>
+    <color name="primary_text">#F2EFEA</color>
+    <color name="secondary_text">#A89F96</color>
+    <!-- Bubbles stay light in dark mode so message text stays dark -->
+    <color name="message_text_dark">#1A1A1A</color>
+    <color name="user_bubble">#F3D9CF</color>
+    <color name="border">#3A352F</color>
+    <color name="white">#FFFFFF</color>
+</resources>
