@@ -19,6 +19,12 @@ android {
     buildTypes {
         release {
             minifyEnabled false
+            // Debug signing: without a signingConfig, assembleRelease
+            // produces app-release-unsigned.apk (which cannot be installed
+            // and is not at the path the workflow uploads), so the
+            // artifact step found nothing. Debug-signing the release
+            // build produces app-release.apk at the expected path.
+            signingConfig signingConfigs.debug
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
