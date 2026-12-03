@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.dakos.code'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.dakos.code"
+        minSdk 24
+        targetSdk 34
+        // versionCode 2: installs over the Flutter build (versionCode 1).
+        versionCode 2
+        versionName "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+
+    // OkHttp is the key fix: the Flutter/Dart HTTP client is blocked by
+    // Cloudflare's bot protection (TLS fingerprint), while OkHttp — the
+    // standard native Android HTTP client — is not.
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    // Markdown rendering for assistant messages.
+    implementation 'io.noties.markwon:core:4.6.2'
+
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+}
