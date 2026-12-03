@@ -18,13 +18,24 @@ class ApiService {
   final String baseUrl;
   final http.Client _client;
 
+  // Browser-like User-Agent: Cloudflare's tunnel edge blocks the default
+  // Dart/Flutter HTTP client (it looks like a bot), while Chrome on the
+  // same phone reaches /health fine. Sending a Chrome UA makes the app's
+  // requests look like the browser's.
+  static const _userAgent =
+      'Mozilla/5.0 (Linux; Android 13; CPH2211) AppleWebKit/537.36 '
+      '(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
+
   String get _base => baseUrl.replaceAll(RegExp(r'/+$'), '');
 
   /// GET /health — true when the server is up and the model is loaded.
   Future<({bool reachable, bool modelLoaded, String? detail})> checkHealth() async {
     try {
       final res = await _client
-          .get(Uri.parse('$_base/health'))
+          .get(
+            Uri.parse('$_base/health'),
+            headers: {'User-Agent': _userAgent},
+          )
           .timeout(const Duration(seconds: 10));
       if (res.statusCode != 200) {
         return (reachable: true, modelLoaded: false, detail: 'HTTP ${res.statusCode}');
@@ -49,7 +60,10 @@ class ApiService {
     final res = await _client
         .post(
           Uri.parse('$_base/chat'),
-          headers: {'Content-Type': 'application/json'},
+          headers: {
+            'Content-Type': 'application/json',
+            'User-Agent': _userAgent,
+          },
           body: jsonEncode({
             'messages': history.map((m) => m.toApiJson()).toList(),
             'max_tokens': maxTokens,
@@ -75,6 +89,7 @@ class ApiService {
   }) async* {
     final request = http.Request('POST', Uri.parse('$_base/chat'))
       ..headers['Content-Type'] = 'application/json'
+      ..headers['User-Agent'] = _userAgent
       ..body = jsonEncode({
         'messages': history.map((m) => m.toApiJson()).toList(),
         'max_tokens': maxTokens,

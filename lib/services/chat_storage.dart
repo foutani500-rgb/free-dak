@@ -17,7 +17,7 @@ class ChatStorage {
 
   /// Default backend: Kaggle GPU (temporary trycloudflare URL, refresh daily).
   static const defaultApiUrl =
-      'https://competing-hanging-expression-important.trycloudflare.com';
+      'https://refurbished-sig-minutes-cultural.trycloudflare.com';
 
   Future<List<ChatSession>> loadSessions() async {
     final prefs = await SharedPreferences.getInstance();
