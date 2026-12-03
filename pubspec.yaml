@@ -1,0 +1,29 @@
+name: dakos_code
+description: "Dakos Code - Claude-like chat app powered by MiniCPM-3-4B"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # HTTP client for the Dakos Code backend API.
+  http: ^1.2.0
+  # Local persistence: saved chats + API base URL setting.
+  shared_preferences: ^2.3.0
+  # Markdown rendering (messages, code blocks).
+  flutter_markdown: ^0.7.0
+  markdown: ^7.0.0
+  # Syntax highlighting inside code blocks.
+  flutter_highlight: ^0.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
