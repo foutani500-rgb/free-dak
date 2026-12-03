@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dakos Code</string>
+    <string name="model_name">MiniCPM-3-4B</string>
+    <string name="new_chat">New chat</string>
+    <string name="new_chat_button">+ New chat</string>
+    <string name="settings">Settings</string>
+    <string name="settings_title">Settings</string>
+    <string name="backend_api_url">Backend API URL</string>
+    <string name="api_url_hint">https://your-server.trycloudflare.com</string>
+    <string name="api_url_help">Android emulator: use http://10.0.2.2:8000. Real phone on same Wi-Fi: use your computer\'s LAN IP, e.g. http://192.168.1.5:8000</string>
+    <string name="test_connection">Test connection</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="send">Send</string>
+    <string name="message_hint">Message Dakos Code…</string>
+    <string name="empty_state">Start a conversation with Dakos Code.\nYour MiniCPM-3-4B assistant is ready when the server is connected.</string>
+    <string name="backend_hint">Make sure the Kaggle backend is running and the API URL in Settings is correct.</string>
+    <string name="url_empty">Please enter a backend URL first.</string>
+    <string name="testing">Testing…</string>
+    <string name="test_connected">Connected — model ready</string>
+    <string name="test_reachable_no_model">Server reachable, but the model is not loaded yet.</string>
+    <string name="test_unreachable">Cannot reach the server.</string>
+    <string name="saved">Saved</string>
+    <string name="rename_chat">Rename chat</string>
+    <string name="delete_chat">Delete chat</string>
+    <string name="delete_chat_confirm">Delete \"%1$s\"?</string>
+    <string name="model_info">Model: MiniCPM-3-4B (text only — no image understanding)</string>
+</resources>

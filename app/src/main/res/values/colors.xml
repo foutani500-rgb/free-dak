@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warm Claude-like palette -->
+    <color name="app_background">#FAF9F5</color>
+    <color name="drawer_background">#F4F1EC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="accent">#D97757</color>
+    <color name="primary_text">#1A1A1A</color>
+    <color name="secondary_text">#6B6560</color>
+    <color name="message_text_dark">#1A1A1A</color>
+    <color name="user_bubble">#F3D9CF</color>
+    <color name="border">#E5DDD6</color>
+    <color name="white">#FFFFFF</color>
+</resources>
