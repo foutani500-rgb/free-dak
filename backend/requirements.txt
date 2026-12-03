@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+# llama-cpp-python provides the GGUF inference engine (CPU).
+# It needs a C++ compiler at install time; on most Linux/macOS machines
+# `pip install llama-cpp-python` builds it automatically. If the build
+# fails, install a prebuilt wheel instead, e.g.:
+#   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python>=0.3.0
+# Optional: faster, resumable downloads from Hugging Face.
+huggingface-hub>=0.25
