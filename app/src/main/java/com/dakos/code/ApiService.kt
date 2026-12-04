@@ -24,12 +24,15 @@ class ApiService(baseUrl: String) {
 
     companion object {
         const val DEFAULT_API_URL =
-            "https://toxic-innovations-source-conservative.trycloudflare.com"
+            "https://subject-sublime-mysterious-paintings.trycloudflare.com"
 
         const val SYSTEM_PROMPT =
-            "You are Dakos Code, a helpful AI assistant powered by MiniCPM-3-4B. " +
-                "Answer clearly and concisely. When the user asks for code, " +
-                "provide clean, well-commented code."
+            "أنت Dakos Code، مساعد ذكي ومفيد يعمل بنموذج MiniCPM-3-4B. " +
+                "قاعدة صارمة: أجب باللغة العربية فقط دائماً، ولا تكتب أي كلمة " +
+                "بالإنجليزية أو الصينية أبداً في أي رد. أجب باختصار شديد: جمل " +
+                "قصيرة ومباشرة، بلا مقدمات وبلا إطالة. عندما يطلب المستخدم كوداً، " +
+                "اكتب الكود مباشرة ولا تسأل أي سؤال؛ وإن لم يحدد لغة برمجة، " +
+                "استخدم بايثون افتراضياً، مع شرح بالعربية فقط."
 
         private const val USER_AGENT =
             "Mozilla/5.0 (Linux; Android 13; CPH2211) AppleWebKit/537.36 " +
@@ -98,7 +101,7 @@ class ApiService(baseUrl: String) {
         }
         return JSONObject()
             .put("messages", messages)
-            .put("max_tokens", 1024)
+            .put("max_tokens", 256)
             .put("temperature", 0.7)
             .put("stream", stream)
             .toString()
